@@ -1,0 +1,31 @@
+{
+  "name": "@ilmmate/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./trpc": "./src/trpc.ts",
+    "./root": "./src/root.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ilmmate/ai": "workspace:*",
+    "@ilmmate/auth": "workspace:*",
+    "@ilmmate/db": "workspace:*",
+    "@ilmmate/env": "workspace:*",
+    "@ilmmate/processing": "workspace:*",
+    "@ilmmate/storage": "workspace:*",
+    "@trpc/server": "^11.0.0-rc.682",
+    "@upstash/ratelimit": "^2.0.5",
+    "@upstash/redis": "^1.34.3",
+    "superjson": "^2.2.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@ilmmate/config": "workspace:*",
+    "typescript": "^5.7.3"
+  }
+}

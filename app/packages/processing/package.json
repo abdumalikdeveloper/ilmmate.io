@@ -1,0 +1,24 @@
+{
+  "name": "@ilmmate/processing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ilmmate/storage": "workspace:*",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.9.0",
+    "pdf-parse": "^1.1.1",
+    "youtube-transcript": "^1.2.1"
+  },
+  "devDependencies": {
+    "@ilmmate/config": "workspace:*",
+    "@types/pdf-parse": "^1.1.4",
+    "typescript": "^5.7.3"
+  }
+}

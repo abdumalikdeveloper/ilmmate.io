@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Blog — Ilmmate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <style>
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .blog-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .4s cubic-bezier(.16,1,.3,1)}
+    .blog-card:hover{transform:translateY(-5px);border-color:rgba(154,216,114,.22);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .blog-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden}
+    .blog-thumb-1{background:linear-gradient(135deg,rgba(70,132,50,.2),rgba(154,216,114,.1))}
+    .blog-thumb-2{background:linear-gradient(135deg,rgba(255,160,46,.15),rgba(255,239,145,.1))}
+    .blog-thumb-3{background:linear-gradient(135deg,rgba(70,132,50,.15),rgba(255,160,46,.1))}
+    .blog-thumb-4{background:linear-gradient(135deg,rgba(154,216,114,.12),rgba(70,132,50,.18))}
+    .blog-thumb-5{background:linear-gradient(135deg,rgba(255,239,145,.1),rgba(255,160,46,.15))}
+    .blog-thumb-6{background:linear-gradient(135deg,rgba(70,132,50,.2),rgba(154,216,114,.08))}
+    .blog-body{padding:20px}
+    .blog-tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--g2);font-weight:700;margin-bottom:8px}
+    .blog-title{font-size:1rem;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:8px}
+    .blog-excerpt{font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:14px}
+    .blog-meta{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--text3)}
+    .blog-read{color:var(--g2);font-weight:600;font-size:.8rem}
+    @media(max-width:768px){.blog-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav-wrap">
+    <a href="../index.html" class="nav-logo"><span class="logo-gem">◆</span><span>ilmmate</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="features.html" class="nav-a">Imkoniyatlar</a>
+      <a href="pricing.html" class="nav-a">Narxlar</a>
+      <a href="blog.html" class="nav-a nav-a-active">Blog</a>
+      <a href="about.html" class="nav-a">Biz haqimizda</a>
+    </div>
+    <div class="nav-end">
+      <button class="nav-theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <a href="https://app.ilmmate.io/login" class="btn-nav-ghost">Kirish</a>
+      <a href="https://app.ilmmate.io/start" class="btn-nav-primary">Bepul boshlash</a>
+    </div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="features.html">Imkoniyatlar</a><a href="pricing.html">Narxlar</a>
+    <a href="blog.html">Blog</a><a href="about.html">Biz haqimizda</a>
+    <div class="mobile-cta">
+      <a href="https://app.ilmmate.io/login" class="btn-nav-ghost">Kirish</a>
+      <a href="https://app.ilmmate.io/start" class="btn-nav-primary">Bepul boshlash</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"><div class="page-hero-orb"></div></div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="sec-tag sr">Blog</div>
+      <h1 class="sr">Ta'lim va <em>AI haqida</em></h1>
+      <p class="sr">O'rganish usullari, AI texnologiyalari va Ilmmate yangiliklari.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-content" style="background:var(--bg2)">
+  <div class="container">
+    <div class="blog-grid">
+      <div class="blog-card sr">
+        <div class="blog-thumb blog-thumb-1">📚</div>
+        <div class="blog-body">
+          <div class="blog-tag">O'rganish usullari</div>
+          <div class="blog-title">Spaced repetition: bilimni doimiy saqlashning ilmiy usuli</div>
+          <div class="blog-excerpt">Nima uchun kecha o'qigan narsangiz bugun esdan chiqadi? Miyaning ishlash tamoyillari va uni qanday aldash mumkin.</div>
+          <div class="blog-meta"><span>12 daqiqa o'qish</span><span class="blog-read">O'qish →</span></div>
+        </div>
+      </div>
+      <div class="blog-card sr">
+        <div class="blog-thumb blog-thumb-2">🤖</div>
+        <div class="blog-body">
+          <div class="blog-tag">AI ta'lim</div>
+          <div class="blog-title">AI tutor va real o'qituvchi: farqi nimada?</div>
+          <div class="blog-excerpt">Sun'iy intellekt o'qituvchini almashtirolmaydi, lekin har doim yonida bo'lishi mumkin. Ikki tomonning kuchli va zaif tomonlari.</div>
+          <div class="blog-meta"><span>8 daqiqa o'qish</span><span class="blog-read">O'qish →</span></div>
+        </div>
+      </div>
+      <div class="blog-card sr">
+        <div class="blog-thumb blog-thumb-3">🎯</div>
+        <div class="blog-body">
+          <div class="blog-tag">Imtihon tayyorgarligi</div>
+          <div class="blog-title">Imtihon oldidan panikka tushmaslik uchun 5 ta usul</div>
+          <div class="blog-excerpt">Ko'pchilik noto'g'ri o'rganadi — ko'p o'qiydi, lekin az tushunadi. To'g'ri strategiya qanday?</div>
+          <div class="blog-meta"><span>6 daqiqa o'qish</span><span class="blog-read">O'qish →</span></div>
+        </div>
+      </div>
+      <div class="blog-card sr">
+        <div class="blog-thumb blog-thumb-4">🧠</div>
+        <div class="blog-body">
+          <div class="blog-tag">Miya va xotira</div>
+          <div class="blog-title">Active recall: testlar o'rganish uchun nima uchun eng yaxshi usul?</div>
+          <div class="blog-excerpt">O'qish — passiv, test ishlash — aktiv. Miyangizni qanday qilib ko'proq ishlashga majburlash mumkin.</div>
+          <div class="blog-meta"><span>10 daqiqa o'qish</span><span class="blog-read">O'qish →</span></div>
+        </div>
+      </div>
+      <div class="blog-card sr">
+        <div class="blog-thumb blog-thumb-5">📊</div>
+        <div class="blog-body">
+          <div class="blog-tag">Ilmmate yangiliklari</div>
+          <div class="blog-title">Ilmmate 2.0: yangi AI model va o'zbek tili yangilanishi</div>
+          <div class="blog-excerpt">Platformamizning eng katta yangilanishi. Nima o'zgardi, nima yaxshilandi va keyingi qadamlar.</div>
+          <div class="blog-meta"><span>5 daqiqa o'qish</span><span class="blog-read">O'qish →</span></div>
+        </div>
+      </div>
+      <div class="blog-card sr">
+        <div class="blog-thumb blog-thumb-6">🎓</div>
+        <div class="blog-body">
+          <div class="blog-tag">Talabalar uchun</div>
+          <div class="blog-title">Universitda muvaffaqiyatga erishish uchun Ilmmate ni qanday ishlatish</div>
+          <div class="blog-excerpt">TATU talabasi Azizaning tajribasi: imtihon oldidan qanday 87 ball oldi va kunlik o'qish odatini qanday shakllantirdi.</div>
+          <div class="blog-meta"><span>7 daqiqa o'qish</span><span class="blog-read">O'qish →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding:24px 0">
+      <p>© 2025 Ilmmate</p>
+      <a href="../index.html" style="color:var(--text2)">← Bosh sahifaga qaytish</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body></html>

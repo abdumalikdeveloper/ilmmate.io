@@ -1,0 +1,179 @@
+/**
+ * Marketing site global styles.
+ *
+ * Layers:
+ *   1. Design tokens from @ilmmate/ui
+ *   2. Tailwind layers
+ *   3. Marketing-specific utility classes (animations, atmospheres)
+ *
+ * All animations honor prefers-reduced-motion.
+ */
+
+@import '@ilmmate/ui/tokens';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Layout / Scrolling ─── */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* ─── Hero atmosphere ─── */
+
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 55% 50% at 65% 35%, rgba(255, 239, 145, 0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 55% at 25% 80%, rgba(154, 216, 114, 0.12) 0%, transparent 65%);
+}
+
+/* ─── Marquee for ticker ─── */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Brand pulse for the orange dot ─── */
+
+@keyframes brand-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+.brand-dot {
+  animation: brand-pulse 2.4s ease-in-out infinite;
+}
+
+/* ─── Hero entrance stagger ─── */
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-stagger-item {
+  opacity: 0;
+  animation: hero-fade-up 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Scroll-triggered reveal ───
+   Elements with .reveal start invisible and fade up when in view.
+   The .visible class is added via IntersectionObserver in scroll-reveal.tsx.
+*/
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children when parent has .reveal-stagger */
+.reveal-stagger.visible > * {
+  opacity: 0;
+  animation: hero-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-stagger.visible > *:nth-child(1) { animation-delay: 0ms; }
+.reveal-stagger.visible > *:nth-child(2) { animation-delay: 80ms; }
+.reveal-stagger.visible > *:nth-child(3) { animation-delay: 160ms; }
+.reveal-stagger.visible > *:nth-child(4) { animation-delay: 240ms; }
+.reveal-stagger.visible > *:nth-child(5) { animation-delay: 320ms; }
+.reveal-stagger.visible > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ─── Live counter — for hero stats and live feeds ─── */
+
+@keyframes live-blink {
+  0%, 90%, 100% { opacity: 1; }
+  45% { opacity: 0.3; }
+}
+
+.live-dot {
+  animation: live-blink 2s ease-in-out infinite;
+}
+
+/* ─── Hover lift for cards ─── */
+
+.card-lift {
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(26, 26, 15, 0.08);
+}
+
+/* ─── Reveal-on-hover example panel (used in feature cards) ─── */
+
+.example-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 360ms ease;
+}
+
+.feature-card-interactive:hover .example-panel,
+.feature-card-interactive:focus-within .example-panel {
+  max-height: 200px;
+  opacity: 1;
+}
+
+/* ─── Reduced motion overrides ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .brand-dot,
+  .live-dot {
+    animation: none;
+  }
+
+  .hero-stagger-item,
+  .reveal,
+  .reveal-stagger.visible > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+
+  .card-lift:hover {
+    transform: none;
+  }
+
+  .example-panel {
+    max-height: none;
+    opacity: 1;
+  }
+}

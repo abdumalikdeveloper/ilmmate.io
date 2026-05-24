@@ -1,0 +1,193 @@
+/**
+ * ilmmate design tokens
+ * --------------------
+ * This is the single source of truth for the visual system.
+ *
+ * All other styling (Tailwind utilities, component variants, etc.) consumes
+ * these CSS variables. To change a color globally, change it here.
+ *
+ * Tokens are scoped to `:root` so they're available everywhere. The `[data-nur]`
+ * attribute selectors below let us subtly shift the visual atmosphere as the
+ * user's Nur (light) accumulates — this is core to the product's "darkness to
+ * light" emotional arc.
+ */
+
+:root {
+  /* ─── Brand palette ─── */
+  --color-green-deep: #2D5A1B;
+  --color-green-mid: #468432;
+  --color-green-light: #9AD872;
+  --color-yellow: #FFEF91;
+  --color-orange: #FFA02E;
+
+  /* ─── Surfaces ─── */
+  --color-cream: #FFFDF4;
+  --color-surface: #F7F5EC;
+  --color-surface-card: #FFFEFB;
+
+  /* ─── Ink (text) ─── */
+  --color-ink: #1A1A0F;
+  --color-ink-muted: #4A4A3A;
+  --color-ink-soft: #7A7A6A;
+
+  /* ─── Borders ─── */
+  --color-border: rgba(70, 132, 50, 0.15);
+  --color-border-strong: rgba(70, 132, 50, 0.30);
+
+  /* ─── Aura colors (per subject area) ─── */
+  --color-aura-it: #4A8BE8;
+  --color-aura-econ: #4CAF50;
+  --color-aura-lang: #9C6FE4;
+  --color-aura-sci: #FF7B54;
+  --color-aura-hum: #F2C94C;
+  --color-aura-math: #56C5C5;
+
+  /* ─── Semantic ─── */
+  --color-success: #468432;
+  --color-warning: #FFA02E;
+  --color-danger: #C24A2E;
+
+  /* ─── Typography ─── */
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ─── Radius ─── */
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-pill: 100px;
+
+  /* ─── Shadows ─── */
+  --shadow-soft: 0 1px 2px rgba(26, 26, 15, 0.04), 0 2px 8px rgba(26, 26, 15, 0.04);
+  --shadow-elevated: 0 4px 16px rgba(26, 26, 15, 0.06), 0 12px 32px rgba(26, 26, 15, 0.06);
+  --shadow-aura: 0 0 24px rgba(255, 160, 46, 0.20), 0 0 48px rgba(255, 160, 46, 0.10);
+
+  /* ─── Motion ─── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration: 220ms;
+  --duration-slow: 400ms;
+
+  /* ─── Layout ─── */
+  --container-max: 1280px;
+  --nav-height: 64px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+}
+
+/* ─── Dark theme ───────────────────────────────────────────
+ * Premium dark mode. Redefines the same tokens so the entire app
+ * cascades automatically. Keeps ilmmate's green identity, swaps the
+ * cream surfaces for warm-tinted dark surfaces (not pure black) so it
+ * feels calm and on-brand, not generic.
+ * Set via [data-theme="dark"] on <html> by the ThemeProvider.
+ * ──────────────────────────────────────────────────────────── */
+[data-theme='dark'] {
+  /* Brand greens — lifted for contrast on dark */
+  --color-green-deep: #3E7A28;
+  --color-green-mid: #6FB851;
+  --color-green-light: #A8E085;
+  --color-yellow: #F0DC7A;
+  --color-orange: #FFA94D;
+
+  /* Surfaces — warm near-black, layered */
+  --color-cream: #16170F;
+  --color-surface: #1E1F15;
+  --color-surface-card: #22241A;
+
+  /* Ink (text) — warm off-white */
+  --color-ink: #F2F1E4;
+  --color-ink-muted: #C3C2B0;
+  --color-ink-soft: #8E8E7A;
+
+  /* Borders */
+  --color-border: rgba(154, 216, 114, 0.16);
+  --color-border-strong: rgba(154, 216, 114, 0.32);
+
+  /* Semantic */
+  --color-success: #6FB851;
+  --color-warning: #FFA94D;
+  --color-danger: #E0664A;
+
+  /* Shadows — deeper on dark */
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-aura: 0 0 24px rgba(255, 169, 77, 0.22), 0 0 48px rgba(255, 169, 77, 0.12);
+}
+
+/* Dark + Nur tiers — keep the brightening arc subtle on dark too */
+[data-theme='dark'][data-nur='dim'] {
+  --color-cream: #131409;
+  --color-surface: #1A1B11;
+}
+[data-theme='dark'][data-nur='bright'] {
+  --color-cream: #181A0F;
+  --color-yellow: #F4E07E;
+}
+[data-theme='dark'][data-nur='radiant'] {
+  --color-cream: #1B1D11;
+  --color-yellow: #F7E68A;
+  --color-orange: #FFB05E;
+}
+
+
+ * As the user accumulates Nur, the app subtly brightens.
+ * These are deliberately small shifts — readability stays intact.
+ * The `data-nur` attribute is set on <body> by app shell based on user state.
+ * ──────────────────────────────────────────────────────────── */
+
+[data-nur="dim"] {
+  --color-cream: #F8F6ED;
+  --color-surface: #F0EEE3;
+}
+
+[data-nur="bright"] {
+  --color-cream: #FFFCEA;
+  --color-yellow: #FFEC7A;
+}
+
+[data-nur="radiant"] {
+  --color-cream: #FFFAE0;
+  --color-yellow: #FFE266;
+  --color-orange: #FF9020;
+}
+
+/* ─── Reduced motion ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Base resets that play nicely with Tailwind preflight ─── */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+/* ─── Focus ring — accessible and on-brand ─── */
+:focus-visible {
+  outline: 2px solid var(--color-green-mid);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

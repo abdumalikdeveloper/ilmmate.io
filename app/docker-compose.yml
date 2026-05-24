@@ -1,0 +1,37 @@
+# Local Postgres with pgvector for development.
+#
+# Production runs on Supabase (DECISIONS.md §6). This file exists only to
+# give each developer a fast, isolated local DB without sharing the staging
+# Supabase project.
+#
+# Usage:
+#   docker-compose up -d         # start in background
+#   docker-compose logs -f       # tail logs
+#   docker-compose down          # stop (keeps volume)
+#   docker-compose down -v       # stop + wipe data
+#
+# Connection (matches .env.example defaults):
+#   postgresql://postgres:postgres@localhost:5432/ilmmate
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ilmmate_postgres
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ilmmate
+    volumes:
+      - ilmmate_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d ilmmate']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  ilmmate_pgdata:
+    name: ilmmate_pgdata

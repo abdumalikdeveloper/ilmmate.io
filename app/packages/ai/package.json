@@ -1,0 +1,21 @@
+{
+  "name": "@ilmmate/ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@ilmmate/env": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@ilmmate/config": "workspace:*",
+    "typescript": "^5.7.3"
+  }
+}

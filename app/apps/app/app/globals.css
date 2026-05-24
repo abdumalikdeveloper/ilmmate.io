@@ -1,0 +1,235 @@
+/**
+ * Global styles for app.ilmmate.io.
+ *
+ * Order matters:
+ *  1. Design tokens (CSS variables) from @ilmmate/ui
+ *  2. Google Fonts preconnect happens in <head> via Next's font loader
+ *  3. Tailwind's three layers
+ *
+ * Anything else app-specific (page-level resets, motion preferences, etc.)
+ * goes below the @tailwind directives.
+ */
+
+@import '@ilmmate/ui/tokens';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── App-specific overrides go below this line ─── */
+
+/**
+ * Skeleton shimmer — subtle horizontal sweep.
+ *
+ * Used by <Skeleton /> components. Replaces Tailwind's `animate-pulse`
+ * (opacity oscillation) with a calmer gradient slide, so loading
+ * states don't appear to "breathe" or pulse aggressively.
+ *
+ * The track stays at a soft surface color; a faint highlight band
+ * sweeps left→right every 1.6s. Cream-toned to match brand surface.
+ */
+.ilmmate-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.ilmmate-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 253, 244, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: ilmmate-shimmer 1.6s linear infinite;
+}
+
+@keyframes ilmmate-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilmmate-skeleton::after {
+    animation: none;
+  }
+}
+
+/* ─── Loading spinner ───
+ * A calm rotating ring in brand green. Used by the LoadingState component
+ * together with a context label ("Materiallar yuklanmoqda…"), so users
+ * always know what's happening during waits.
+ */
+.ilmmate-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-border-strong);
+  border-top-color: var(--color-green-mid);
+  animation: ilmmate-spin 0.7s linear infinite;
+}
+.ilmmate-spinner--sm { width: 18px; height: 18px; border-width: 2px; }
+.ilmmate-spinner--lg { width: 44px; height: 44px; border-width: 3px; }
+
+@keyframes ilmmate-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Focus modal entrance */
+@keyframes focus-pop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Hide number input spinners (used by onboarding age field) */
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Onboarding step transitions */
+@keyframes step-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes step-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="step-in"] { animation: none !important; }
+}
+
+/* ─── Premium flashcard (3D flip) ─── */
+.flashcard-scene {
+  perspective: 1600px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  transition: transform 0.6s var(--ease-in-out);
+  transform-style: preserve-3d;
+}
+.flashcard-inner--flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flashcard-face--back {
+  transform: rotateY(180deg);
+}
+.flashcard-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: 40px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.flashcard-surface--front {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(154, 216, 114, 0.10), transparent 55%),
+    var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 16px 40px rgba(26, 26, 15, 0.07);
+}
+.flashcard-surface--back {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 160, 46, 0.10), transparent 55%),
+    var(--color-surface-card);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 16px 40px rgba(26, 26, 15, 0.08);
+}
+.flashcard-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-green-mid);
+  margin-bottom: 18px;
+}
+.flashcard-tag--answer { color: var(--color-orange); }
+.flashcard-text {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--color-ink);
+  flex: 1;
+}
+.flashcard-reveal-btn {
+  align-self: center;
+  margin-top: 24px;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s var(--ease-out), background 0.2s;
+}
+.flashcard-reveal-btn:hover {
+  transform: translateY(-2px);
+  background: var(--color-ink-muted);
+}
+.grade-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+  transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s;
+}
+.grade-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--grade-color);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--grade-color) 22%, transparent);
+}
+.grade-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner { transition: none; }
+}
+
+/* Pulsing dot trio — alternative inline loader */
+.ilmmate-dots { display: inline-flex; gap: 4px; align-items: center; }
+.ilmmate-dots > span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background-color: var(--color-green-mid);
+  animation: ilmmate-dot 1.2s ease-in-out infinite;
+}
+.ilmmate-dots > span:nth-child(2) { animation-delay: 0.15s; }
+.ilmmate-dots > span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ilmmate-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilmmate-spinner { animation-duration: 1.4s; }
+  .ilmmate-dots > span { animation: none; opacity: 0.6; }
+}

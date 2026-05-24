@@ -1,0 +1,42 @@
+{
+  "name": "@ilmmate/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ilmmate/api": "workspace:*",
+    "@ilmmate/ai": "workspace:*",
+    "@ilmmate/auth": "workspace:*",
+    "@ilmmate/db": "workspace:*",
+    "@ilmmate/env": "workspace:*",
+    "@ilmmate/processing": "workspace:*",
+    "@ilmmate/storage": "workspace:*",
+    "@ilmmate/ui": "workspace:*",
+    "@tanstack/react-query": "^5.62.7",
+    "@trpc/client": "^11.0.0-rc.682",
+    "@trpc/react-query": "^11.0.0-rc.682",
+    "@trpc/server": "^11.0.0-rc.682",
+    "mermaid": "^11.4.1",
+    "next": "^15.1.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "superjson": "^2.2.2"
+  },
+  "devDependencies": {
+    "@ilmmate/config": "workspace:*",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}
